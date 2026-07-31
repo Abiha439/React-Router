@@ -78,7 +78,15 @@ export default GitHub
 
 export const githubInfoLoader = async () => {
     const response = await fetch(
-        'https://api.github.com/users/Abiha439'
+        'https://api.github.com/users/Abiha439',
+        {
+            headers: {
+                Authorization: `Bearer ${import.meta.env.VITE_GITHUB_TOKEN}`
+            }
+        }
     )
+
     return response.json()
 }
+
+
